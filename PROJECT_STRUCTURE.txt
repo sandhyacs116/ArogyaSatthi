@@ -1,0 +1,47 @@
+Healthcare_ArogyaSathi/
+├── .env.example                 <- optional settings (Google OAuth / SMTP / answer style) - NO API key needed
+├── .gitignore
+├── README.md                    <- setup, how answers are produced, Google OAuth steps, testing checklist
+├── CHANGES_LOCAL_DATASET.md     <- what changed when the AI API was replaced by the local dataset
+├── run_project.bat / run_project.sh
+├── backend/
+│   ├── app.py                   <- Flask app (routes, local NLP -> dataset retrieval -> department -> doctors)
+│   ├── dataset_service.py       <- local dataset retrieval (no AI API)
+│   ├── kannada_nlp.py           <- North Karnataka Kannada normalisation (local, unchanged)
+│   ├── auth.py                  <- login / signup / Google OAuth / sessions / password reset
+│   ├── requirements.txt
+│   ├── arogyasathi.db           <- SQLite (migrated automatically on start)
+│   ├── data/                    <- the two 2,000-record answer datasets, retrieval_config.json,
+│   │                               doctors, departments, diseases, earlier symptom datasets
+│   └── models/                  <- nlp_random_forest.pkl, dermatology_random_forest.pkl (unchanged)
+├── frontend/
+│   ├── templates/index.html, login.html
+│   └── static/style.css, script.js, auth.js
+├── scripts/
+│   ├── evaluate_retrieval.py    <- reproducible evaluation + threshold calibration
+│   ├── check_nlp_unchanged.py   <- proves the Kannada NLP behaves exactly as before
+│   ├── prepare_nlp_1_to_5_testset.py, evaluate_nlp_1_to_5_symptoms.py, requirements-eval.txt
+│   │                            <- 1-5 symptom TP/TN/FP/FN evaluation
+│   ├── init_db.py, assign_legacy_history.py
+│   └── train_nlp_model.py, train_dermatology_model.py, train_dermatology_symptom_model.py
+├── evaluation/                  <- EVALUATION_REPORT.md, results.json, test_predictions.csv, nlp_baseline.json
+│   └── nlp_1_to_5/              <- 1-5 symptom evaluation report, CSVs, confusion matrices, graph
+└── source_documents/            <- doctor list PDFs
+
+Added for the symptom NLP / 5-symptom limit / Random Forest / skin-image changes (see CHANGE_REPORT.md):
+├── backend/symptom_nlp.py, backend/prediction_service.py
+├── backend/data/nlp/            <- symptom dictionary (hand-written tables + built lexicon + dialect_mapping.csv)
+├── backend/data/processed/      <- de-duplicated training data + preprocessing_config.json
+├── backend/models/department_*.joblib, skin_disease_*.joblib (+ metadata, *_final.json)
+├── scripts/build_symptom_lexicon.py, train_symptom_models.py, write_model_report.py, evaluate_symptom_extraction.py
+├── tests/                       <- pytest tests + free-text sanity cases
+├── evaluation/model_training/, evaluation/nlp_symptom_extraction/, evaluation/test_results.txt
+├── backend/skin_image_model.py, backend/models/skin_image_mobilenetv2.onnx (+ .keras, metadata)
+├── scripts/prepare_skin_images.py, train_skin_image_model.py, requirements-image-training.txt
+└── evaluation/skin_image_model/   <- MobileNetV2 report (images: rebuilt with prepare_skin_images.py --download)
+├── backend/data/nlp/dialect_lexicon.csv, dialect_lexicon_variants.csv, dialect_normalization_rules.csv, symptom_id_crosswalk.csv
+├── backend/data/ArogyaSathi_5000_Kannada_Uttara_Karnataka_Symptom_Texts.csv   <- lexicon + extraction tests only
+├── backend/models/archive_logistic_regression/   <- old LR models, NOT loaded
+├── scripts/validate_datasets.py, evaluate_voice.py
+├── voice_eval/                  <- template + instructions for real voice recordings
+└── evaluation/dataset_validation/, evaluation/voice/ (after recordings are added)

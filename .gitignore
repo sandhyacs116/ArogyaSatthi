@@ -1,0 +1,15 @@
+# secrets
+.env
+backend/.env
+backend/instance/
+# local data
+backend/arogyasathi.db
+*.db-journal
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+# skin-image training data (public datasets, rebuilt by scripts/prepare_skin_images.py --download)
+backend/data/skin_images/
+backend/data/skin_images_raw/
